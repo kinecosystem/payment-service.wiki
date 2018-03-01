@@ -8,7 +8,13 @@ create VPC, instance, ELB
 
 ```
 # SSH into machine
+ssh...
+
+# clone repo
 git clone https://github.com/kinfoundation/payment-service.git /opt/payment-service
+
+# install make
+apt install make
 
 # install pip3, pipenv
 apt install python3-pip
