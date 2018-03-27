@@ -80,6 +80,22 @@ ExecStart=/usr/bin/make run-prod
 WantedBy=multi-user.target
 ```
 
+paste the following into `/etc/systemd/system/payment-worker.service`:
+```
+[Unit]
+Description=Run payment-worker
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/payment-service/
+ExecStart=/usr/bin/make worker-prod
+
+[Install]
+WantedBy=multi-user.target
+```
+
 give permissions to systemd
 ```
 chown ubuntu:www-data /opt/payment-service -R
