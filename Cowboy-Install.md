@@ -14,14 +14,17 @@ ssh...
 git clone https://github.com/kinfoundation/payment-service.git /opt/payment-service
 
 # install make
-apt install make
+apt install -y make git jq
 
 # install pip3, pipenv
 apt install python3-pip
-pip3 install -U pip pipenv
+pip3 install -U pip pipenv awscli
 
 # install deps
 make install-prod
+
+# get config
+aws --region=us-east-1 ssm get-parameters --names prod-payment --with-decryption | jq '.Parameters[] | select(.Name == "prod-payment")| .Value' | sed -e 's/^"//' -e 's/"$//' > /opt/payment-service/secrets.sh
 ```
 
 ## install nginx
