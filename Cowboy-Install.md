@@ -24,7 +24,7 @@ pip3 install -U pip pipenv awscli
 make install-prod
 
 # get config
-aws --region=us-east-1 ssm get-parameters --names prod-payment --with-decryption | jq '.Parameters[] | select(.Name == "prod-payment")| .Value' | sed -e 's/^"//' -e 's/"$//' > /opt/payment-service/secrets.sh
+aws --region=us-east-1 ssm get-parameters --names prod-payment --with-decryption | jq '.Parameters[] | select(.Name == "prod-payment")| .Value' | sed -e 's/^"//' -e 's/"$//' > /opt/payment-service/secrets/.secrets
 ```
 
 ## install nginx
